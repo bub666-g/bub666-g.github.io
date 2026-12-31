@@ -621,19 +621,25 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
               <div class="uwin-tabs"><span class="uwin-tab">Inspector</span><span class="uwin-tools"><svg class="ic"><use href="#i-lock"/></svg><svg class="ic"><use href="#i-kebab"/></svg></span></div>
               <div class="go-head"><svg class="ic go-icon"><use href="#i-cube"/></svg><span class="wfield">Merge Event</span></div>
               <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-info"/></svg>Role</summary>
-                <div class="comp-body">Lead Technical Artist on the visual implementation of a new core merge mechanic, shipped in two phases and live since September 2026. I owned the feature's visual layer end to end: merge board, tiles and covers, item ladder, generators, small rewards, collect popup, multiplier button and stamps, start and info popups, and the bottom badge.</div>
+                <div class="comp-body">I was the lead Technical Artist for the visual implementation of the Merge Event, a new core merge mechanic delivered in two phases and live since September 2026.</div>
               </details>
-              <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-anim"/></svg>Animation Architecture</summary>
-                <div class="comp-body">I authored the item merge Animator controller and drove it through graph-based state behaviour covering merge, cover-break, item-reached-board, fly-in and fly-out. Merges and cover-breaks run on dedicated Timelines, and every popup (collect, start, info, grand prize) has show/hide Timelines that handle end-state and board recompletion. A standalone debug scene and Timeline harness let me iterate on timing and effects in isolation, without playing to that state in-game.</div>
+              <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-anim"/></svg>Animator</summary>
+                <div class="comp-body">Every merge item runs on one Animator controller I authored, with states for merge, cover-break, item-reached-board, fly-in and fly-out. I wired the controller into graph-driven state behaviour, so each gameplay event plays the matching state on the item.</div>
               </details>
-              <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-fx"/></svg>VFX &amp; Shaders</summary>
-                <div class="comp-body">I built the full VFX set (ripple, leaves, cover-break and tiered reward effects) and the shader and material set behind the merge feedback: a white flash outline, a double outline and a stencil-masked light sweep.</div>
+              <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-clock"/></svg>Playable Director</summary>
+                <div class="comp-body">Merges and cover-breaks play through dedicated Timelines, and the collect, start, info and grand-prize popups each have show and hide Timelines, including the end-state and board recompletion flows. To tune them I built a debug scene with a Timeline harness that plays any merge animation or effect in isolation.</div>
+              </details>
+              <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-fx"/></svg>Particle System</summary>
+                <div class="comp-body">The VFX set covers the ripple, leaves, cover-break and tiered reward effects, with a separate effect per reward tier so bigger rewards read bigger on screen.</div>
+              </details>
+              <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-mask"/></svg>Material</summary>
+                <div class="comp-body">I created the supporting shader and material set: a white flash outline, a double outline and a stencil light sweep. The stencil buffer masks the sweep to the shape underneath, so it never spills outside the item or panel.</div>
               </details>
               <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-script"/></svg>SDF Atlas Generator</summary>
-                <div class="comp-body">I designed and built a Unity editor tool (SdfAtlasGeneratorWindow, SdfFieldBuilder, SdfAtlasBreaker) that bakes signed-distance-field atlases for the item set. It replaced hand-painted per-item shadow sprites, and the same SDF data drives the item outlines and the items in the bar at the top of the board.</div>
+                <div class="comp-body">A signed distance field stores each pixel's distance to the sprite's edge, so one texture can render a soft shadow or an outline at any width in the shader. My editor tool builds these atlases in three parts: SdfAtlasGeneratorWindow (the editor window), SdfFieldBuilder (computes the distance fields) and SdfAtlasBreaker (splits the atlas back into per-item sprites). It replaced the hand-painted per-item shadow sprites and feeds the item outlines and the items at the top of the board.</div>
               </details>
-              <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-tex"/></svg>Atlases &amp; Reskins</summary>
-                <div class="comp-body">I set up 13 TexturePacker atlas projects split by domain: board, items, badges, tiles, VFX, small rewards and popups. A dedicated reskinable atlas isolates the seasonal art from the base feature, and I used that pipeline to ship the Black Friday edition.</div>
+              <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-tex"/></svg>Sprite Atlas</summary>
+                <div class="comp-body">I produced 13 TexturePacker atlas projects, split by board, items, badges, tiles, VFX, small rewards and popups. Seasonal art lives in its own reskinable atlas, so a variant swaps that atlas instead of rebuilding the feature. That is how I shipped the Black Friday edition.</div>
               </details>
             </div>
             <div class="uwin hierarchy" role="group" aria-label="Hierarchy">
@@ -641,34 +647,19 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
               <div class="h-toolbar"><span class="wfield plus">+</span><span class="wfield search"><svg class="ic"><use href="#i-search"/></svg>All</span></div>
               <div class="h-tree">
                 <div class="h-row scene"><span class="fold-gap"></span><svg class="ic"><use href="#i-scene"/></svg><span class="txt">Merge Event</span></div>
-                <details open><summary class="h-row group" style="--d:1"><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Visual Layer</span></summary>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Merge board, tiles and covers</span></div>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Item ladder and generators</span></div>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Small rewards and collect popup</span></div>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Multiplier button and stamps</span></div>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Start and info popups, bottom badge</span></div>
+                <details open><summary class="h-row group" style="--d:1"><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Responsibilities</span></summary>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Full visual layer: merge board, tiles and covers, item ladder, generators, small rewards, collect popup, multiplier button and stamps, start and info popups, and bottom badge.</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Item merge Animator controller wired into graph-driven state behaviour.</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Merge, cover-break and popup show/hide Timelines, including end-state and recompletion flows.</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">VFX set: ripple, leaves, cover-break and tiered reward effects.</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Shader and material set: white flash outline, double outline and stencil light sweep.</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Debug scene and Timeline harness for previewing animations and effects in isolation.</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Black Friday reskin shipped on top of the base feature.</span></div>
                 </details>
-                <details open><summary class="h-row group" style="--d:1"><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Animation</span></summary>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Item merge Animator controller</span></div>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Graph-driven item states</span></div>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Merge and cover-break Timelines</span></div>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Popup show/hide Timelines</span></div>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">End-state and recompletion flows</span></div>
-                </details>
-                <details open><summary class="h-row group" style="--d:1"><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic"><use href="#i-cube"/></svg><span class="txt">VFX &amp; Shaders</span></summary>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Ripple, leaves and cover-break VFX</span></div>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Tiered reward effects</span></div>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">White flash and double outline</span></div>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Stencil light sweep</span></div>
-                </details>
-                <details open><summary class="h-row group" style="--d:1"><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Tools &amp; Pipeline</span></summary>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">SDF Atlas Generator editor tool</span></div>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">13 TexturePacker atlas projects</span></div>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Reskinable seasonal atlas</span></div>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Debug scene and Timeline harness</span></div>
-                </details>
-                <details open><summary class="h-row group" style="--d:1"><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Reskins</span></summary>
-                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Black Friday edition</span></div>
+                <details open><summary class="h-row group" style="--d:1"><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Optimizations</span></summary>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">SDF Atlas Generator editor tool that replaced hand-painted per-item shadow sprites with generated signed-distance-field atlases.</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">13 dedicated TexturePacker atlas projects, split by board, items, badges, tiles, VFX, small rewards and popups.</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Reskinable atlas so seasonal variants reuse the base feature instead of duplicating it.</span></div>
                 </details>
               </div>
             </div>
