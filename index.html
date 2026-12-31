@@ -620,26 +620,20 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <div class="uwin inspector" role="group" aria-label="Inspector">
               <div class="uwin-tabs"><span class="uwin-tab">Inspector</span><span class="uwin-tools"><svg class="ic"><use href="#i-lock"/></svg><svg class="ic"><use href="#i-kebab"/></svg></span></div>
               <div class="go-head"><svg class="ic go-icon"><use href="#i-cube"/></svg><span class="wfield">Merge Event</span></div>
-              <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-info"/></svg>Role</summary>
-                <div class="comp-body">I was the lead Technical Artist for the visual implementation of the Merge Event, a new core merge mechanic delivered in two phases and live since September 2026.</div>
-              </details>
               <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-anim"/></svg>Animator</summary>
-                <div class="comp-body">Every merge item runs on one Animator controller I authored, with states for merge, cover-break, item-reached-board, fly-in and fly-out. I wired the controller into graph-driven state behaviour, so each gameplay event plays the matching state on the item.</div>
+                <div class="comp-body">Single item merge controller with merge, cover-break, item-reached-board, fly-in and fly-out states, driven by graph-based state behaviour from gameplay events.</div>
               </details>
               <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-clock"/></svg>Playable Director</summary>
-                <div class="comp-body">Merges and cover-breaks play through dedicated Timelines, and the collect, start, info and grand-prize popups each have show and hide Timelines, including the end-state and board recompletion flows. To tune them I built a debug scene with a Timeline harness that plays any merge animation or effect in isolation.</div>
+                <div class="comp-body">Dedicated Timelines for merge and cover-break sequences. Show/hide Timelines for the collect, start, info and grand-prize popups, covering end-state and board recompletion. Debug scene and Timeline harness for previewing animations and effects in isolation.</div>
               </details>
               <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-fx"/></svg>Particle System</summary>
-                <div class="comp-body">The VFX set covers the ripple, leaves, cover-break and tiered reward effects, with a separate effect per reward tier so bigger rewards read bigger on screen.</div>
+                <div class="comp-body">Ripple, leaves and cover-break effects, plus reward effects tiered by reward value.</div>
               </details>
               <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-mask"/></svg>Material</summary>
-                <div class="comp-body">I created the supporting shader and material set: a white flash outline, a double outline and a stencil light sweep. The stencil buffer masks the sweep to the shape underneath, so it never spills outside the item or panel.</div>
+                <div class="comp-body">White flash outline, double outline and stencil light sweep, with the sweep stencil-masked to the underlying item or panel shape.</div>
               </details>
               <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-script"/></svg>SDF Atlas Generator</summary>
-                <div class="comp-body">A signed distance field stores each pixel's distance to the sprite's edge, so one texture can render a soft shadow or an outline at any width in the shader. My editor tool builds these atlases in three parts: SdfAtlasGeneratorWindow (the editor window), SdfFieldBuilder (computes the distance fields) and SdfAtlasBreaker (splits the atlas back into per-item sprites). It replaced the hand-painted per-item shadow sprites and feeds the item outlines and the items at the top of the board.</div>
-              </details>
-              <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-tex"/></svg>Sprite Atlas</summary>
-                <div class="comp-body">I produced 13 TexturePacker atlas projects, split by board, items, badges, tiles, VFX, small rewards and popups. Seasonal art lives in its own reskinable atlas, so a variant swaps that atlas instead of rebuilding the feature. That is how I shipped the Black Friday edition.</div>
+                <div class="comp-body">Unity editor tool (SdfAtlasGeneratorWindow, SdfFieldBuilder, SdfAtlasBreaker) that bakes signed-distance-field atlases for the item set. Replaces hand-painted per-item shadow sprites; the distance data drives item shadows and outlines, including the items at the top of the board.</div>
               </details>
             </div>
             <div class="uwin hierarchy" role="group" aria-label="Hierarchy">
