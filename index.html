@@ -318,6 +318,7 @@ p { margin: 0; }
 /* chrome matches the header Game view: 0.75rem, weight 500 */
 .uwin-tab { display: flex; align-items: center; padding: 5px 12px; background: var(--w-tab); border-right: 1px solid var(--w-line); font-weight: 500; font-size: 0.75rem; }
 .uwin-tools { display: flex; align-items: center; gap: 10px; padding: 0 10px; color: var(--w-soft); font-size: 0.75rem; font-weight: 500; }
+.uwin-tools a { color: var(--w-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .wfield { background: var(--w-field); border: 1px solid var(--w-sep); border-radius: 4px; padding: 1px 7px; font-size: 0.75rem; font-weight: 500; min-width: 0; }
 .wfoot { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; font-size: 0.75rem; font-weight: 500; background: var(--w-strip); border-top: 2px solid var(--w-line); color: var(--w-soft); }
 .wfoot b { color: var(--w-ink); font-weight: 600; }
@@ -527,7 +528,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <summary>
               <img class="drawer-thumb" src="assets/hero.jpg" alt="">
               <span class="drawer-text"><span class="drawer-title">Disney Solitaire</span><span class="drawer-sub">Superplay · Unity Technical Artist · Since 2024</span></span>
-              <span class="drawer-count">5 features</span>
+              <span class="drawer-count">6 features</span>
               <span class="drawer-toggle"><svg class="ic"><use href="#i-fold"/></svg><span class="t-open">Open</span><span class="t-close">Close</span></span>
             </summary>
             <div class="drawer-body">
@@ -552,6 +553,90 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
 
       <div class="features">
+
+        <!-- Merge Magic -->
+        <article class="feature" aria-labelledby="f6">
+          <div class="feature-head"><span class="dot"></span><h3 id="f6">Merge Magic</h3></div>
+          <div class="feature-media">
+            <div class="uwin vwin">
+              <div class="uwin-tabs" role="tablist" aria-label="Merge Magic videos">
+                <div class="vtabs">
+                  <button class="vtab" type="button" role="tab" aria-selected="true" aria-controls="f6-standard">Standard</button>
+                  <button class="vtab" type="button" role="tab" aria-selected="false" aria-controls="f6-bf">Black Friday</button>
+                </div>
+                <span class="uwin-tools"><span>YouTube · <a href="https://www.youtube.com/@gracesome" title="Gameplay footage by Gracesome on YouTube" target="_blank" rel="noopener">Gracesome</a></span></span>
+              </div>
+              <div class="vview" id="f6-standard" role="tabpanel">
+                <a class="yt" href="https://www.youtube.com/watch?v=xuLUcaJ5BJU&amp;t=3944s" target="_blank" rel="noopener" data-embed="https://www.youtube.com/embed/xuLUcaJ5BJU?start=3944&amp;end=4050">
+                  <img src="https://i.ytimg.com/vi/xuLUcaJ5BJU/hqdefault.jpg" alt="Merge Magic standard board: covers, generator and chained merges" loading="lazy" onerror="this.onerror=null;this.src='assets/hero.jpg'">
+                  <span class="play"><svg viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg></span>
+                  <span class="yt-label">Standard · Footage by Gracesome</span>
+                </a>
+              </div>
+              <div class="vview" id="f6-bf" role="tabpanel" hidden>
+                <a class="yt" href="https://www.youtube.com/watch?v=PZxPtFE-xkQ&amp;t=5727s" target="_blank" rel="noopener" data-embed="https://www.youtube.com/embed/PZxPtFE-xkQ?start=5727&amp;end=5800">
+                  <img src="https://i.ytimg.com/vi/PZxPtFE-xkQ/hqdefault.jpg" alt="Merge Magic Black Friday reskin board" loading="lazy" onerror="this.onerror=null;this.src='assets/hero.jpg'">
+                  <span class="play"><svg viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg></span>
+                  <span class="yt-label">Black Friday · Footage by Gracesome</span>
+                </a>
+              </div>
+              <div class="wfoot"><span>Merge Magic</span><span><b>Animator</b> · Timelines · VFX · SDF atlases · reskins</span></div>
+            </div>
+          </div>
+          <div class="feature-detail">
+            <div class="uwin inspector" role="group" aria-label="Inspector">
+              <div class="uwin-tabs"><span class="uwin-tab">Inspector</span><span class="uwin-tools"><svg class="ic"><use href="#i-lock"/></svg><svg class="ic"><use href="#i-kebab"/></svg></span></div>
+              <div class="go-head"><svg class="ic go-icon"><use href="#i-cube"/></svg><span class="wfield">Merge Magic</span></div>
+              <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-info"/></svg>Role</summary>
+                <div class="comp-body">I was the lead Technical Artist for the visual implementation of Merge Magic, a new core merge mechanic delivered across two phases. I built the complete visual layer, from the merge board, tiles and covers to the item ladder, generators, rewards, popups and bottom badge.</div>
+              </details>
+              <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-anim"/></svg>Animator &amp; Timelines</summary>
+                <div class="comp-body">I authored the item merge Animator controller and wired it into graph-driven state behaviour: merge, cover-break, item-reached-board, fly-in and fly-out. Merges and cover-breaks play through dedicated timelines, and the collect, start, info and grand-prize popups have show/hide timelines, including end-state and recompletion flows.</div>
+              </details>
+              <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-fx"/></svg>VFX &amp; Shaders</summary>
+                <div class="comp-body">I created the VFX set (ripple, leaves, cover-break and tiered reward effects) and the supporting shader and material set: a white flash outline, a double outline and a stencil light-sweep.</div>
+              </details>
+              <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-script"/></svg>SDF Atlas Generator</summary>
+                <div class="comp-body">I designed and built a Unity editor tool (SdfAtlasGeneratorWindow, SdfFieldBuilder, SdfAtlasBreaker) that generates signed-distance-field atlases, replacing hand-painted per-item shadow sprites. It drives the item outlines and the items at the top of the board.</div>
+              </details>
+              <details class="comp" open><summary><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic ctype"><use href="#i-tex"/></svg>Atlases &amp; Reskins</summary>
+                <div class="comp-body">I produced 13 dedicated TexturePacker atlas projects for the board, items, badges, tiles, VFX, small rewards and popups, including a reskinable atlas for seasonal variants. On top of the base feature I shipped the Black Friday reskin using that pipeline.</div>
+              </details>
+            </div>
+            <div class="uwin hierarchy" role="group" aria-label="Hierarchy">
+              <div class="uwin-tabs"><span class="uwin-tab">Hierarchy</span><span class="uwin-tools"><svg class="ic"><use href="#i-kebab"/></svg></span></div>
+              <div class="h-toolbar"><span class="wfield plus">+</span><span class="wfield search"><svg class="ic"><use href="#i-search"/></svg>All</span></div>
+              <div class="h-tree">
+                <div class="h-row scene"><span class="fold-gap"></span><svg class="ic"><use href="#i-scene"/></svg><span class="txt">Merge Magic</span></div>
+                <details open><summary class="h-row group" style="--d:1"><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Visual Layer</span></summary>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Merge board, tiles and covers</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Item ladder and generators</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Small rewards and collect popup</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Multiplier button and stamps</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Start and info popups, bottom badge</span></div>
+                </details>
+                <details open><summary class="h-row group" style="--d:1"><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Animation</span></summary>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Item merge Animator controller</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Merge and cover-break timelines</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Popup show/hide timelines</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">End-state and recompletion flows</span></div>
+                </details>
+                <details open><summary class="h-row group" style="--d:1"><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic"><use href="#i-cube"/></svg><span class="txt">VFX &amp; Shaders</span></summary>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Ripple, leaves and cover-break VFX</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Tiered reward effects</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">White flash and double outline shaders</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Stencil light-sweep</span></div>
+                </details>
+                <details open><summary class="h-row group" style="--d:1"><svg class="ic fold"><use href="#i-fold"/></svg><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Tools &amp; Pipeline</span></summary>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">SDF Atlas Generator editor tool</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">13 TexturePacker atlas projects</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Reskinable atlas for seasonal variants</span></div>
+                  <div class="h-row leaf" style="--d:2"><span class="fold-gap"></span><svg class="ic"><use href="#i-cube"/></svg><span class="txt">Debug scene and timeline harness</span></div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <!-- Friends Invite Badge -->
         <article class="feature" aria-labelledby="f1">
